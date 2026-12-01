@@ -100,16 +100,25 @@
 }
 
 .header {
-  display: flex;
   position: fixed;
-  align-items: center;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   padding: 0 100px;
   width: 100%;
   height: 100px;
-  z-index: 99;
+  overflow: hidden;
+  color: #fff;
   background-color: transparent;
-  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+  transition: height 0.4s ease, color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+}
+.header .logo {
+  display: flex;
+  align-items: center;
+  height: 100px;
 }
 .header .logo a {
   position: relative;
@@ -132,17 +141,39 @@
   flex: 1;
   display: flex;
   align-items: center;
+  height: 100px;
 }
-.header .nav .li {
+.header .gnb {
   display: flex;
+  align-self: flex-start;
   margin: 0 auto;
 }
-.header .nav .li li a {
-  color: #fff;
-  padding: 0px 100px;
+.header .gnb > li {
+  text-align: center;
+}
+.header .gnb .depth01 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  padding: 0 50px;
   font-size: 20px;
-  font-weight: 600;
-  transition: color 0.4s ease;
+  font-weight: 500;
+}
+.header .gnb .sub {
+  padding-top: 20px;
+  visibility: hidden;
+  transition: visibility 0.4s;
+}
+.header .gnb .sub li a {
+  display: block;
+  padding: 8px 0;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.header .gnb .sub li a:hover {
+  color: var(--main-color);
 }
 .header .lang,
 .header .lang2 {
@@ -157,20 +188,40 @@
   transform: translateY(-50%);
   opacity: 0;
 }
-.header.on {
+.header::after {
+  content: "";
+  position: absolute;
+  top: 99px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0);
+  transition: background-color 0.25s ease;
+  pointer-events: none;
+}
+.header.on, .header.active {
+  color: #222;
   background-color: #fff;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 .header.on .logo1,
-.header.on .lang {
+.header.on .lang, .header.active .logo1,
+.header.active .lang {
   opacity: 0;
 }
 .header.on .logo2,
-.header.on .lang2 {
+.header.on .lang2, .header.active .logo2,
+.header.active .lang2 {
   opacity: 1;
 }
-.header.on .nav .li li a {
-  color: #222;
+.header.on::after, .header.active::after {
+  background-color: #222;
+}
+.header.active {
+  height: 300px;
+}
+.header.active .sub {
+  visibility: visible;
 }
 
 .sec1 {
