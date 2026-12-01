@@ -128,6 +128,24 @@ $spaces: 10, 20, 30, 40, 60, 80, 100; // 만들 값 목록 (리스트)
           color: var(--main-color);
         }
       }
+      // 밑줄 애니메이션: span 글자 폭만큼만 밑줄
+      li span {
+        position: relative; // ::after 위치 기준
+        &::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: -2px;
+          width: 100%;
+          height: 2px;
+          background-color: $main-color;
+          transform: scaleX(0); // 가로 0배 → 안 보임
+          transition: transform 0.25s ease;
+        }
+      }
+      li:hover span::after {
+        transform: scaleX(1); // 가로 1배 → 글자 폭만큼 펼쳐짐
+      }
     }
   }
   .lang,
@@ -213,4 +231,47 @@ $spaces: 10, 20, 30, 40, 60, 80, 100; // 만들 값 목록 (리스트)
   min-height: 100vh; // 아래 섹션이 없어도 헤더 .on 기준점까지 스크롤되도록 보장 (기존 .sec2의 100vh 역할)
   padding: 150px 0;
   background-color: #eee;
+}
+
+// section01 끝
+.section02 {
+  padding: 150px 0;
+
+  .item-box {
+    display: flex;
+    padding: 50px 0;
+    border-top: 1px solid $gray-500;
+
+    // 두 번째 item-box만 좌우 반전 → .section02 .item-box:nth-child(2)
+    &:nth-child(2) {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+  }
+  .txt-box,
+  .video-box {
+    flex-basis: 50%;
+  }
+  .platform {
+    font-size: 24px;
+    color: $main-color;
+    font-family: "PT Serif", serif;
+    font-weight: 700;
+  }
+  // .desc·.btn 여백은 section02 안에서만 (section01의 mb-20/mb-80 간격에 영향 없게)
+  .desc {
+    margin-top: 30px;
+    strong {
+      font-weight: 500;
+      color: #000;
+    }
+  }
+  .btn {
+    margin-top: 30px;
+  }
+  video {
+    display: block; // inline 요소 아래 생기는 빈 틈 제거
+    width: 100%;
+    border-radius: 20px;
+  }
 }
