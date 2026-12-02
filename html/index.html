@@ -12,21 +12,23 @@
     <link rel="stylesheet" href="../css/_reset.css" />
     <link rel="stylesheet" href="../css/layout.min.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100&icon_names=favorite,home,search,settings"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100&icon_names=chevron_left,chevron_right,favorite,home,search,settings"
       rel="stylesheet"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap,chevron_right,chevron_left"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <title>IMMUNIQUE</title>
     <meta
       name="description"
       content="IMMUNIQUE - Auto Treg, Immunokine, Prime NK 플랫폼 기반의 차세대 면역치료제를 개발합니다."
     />
-
+    <script src="../js/main.js" defer></script>
     <!-- Open Graph (공유 시 루트 URL이 크롤링되므로 리다이렉트 페이지에도 필요) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="IMMUNIQUE" />
@@ -189,8 +191,71 @@
           </div>
         </div>
       </section>
+      <section class="section03">
+        <div class="container wide">
+          <div class="slider swiper">
+            <ul class="swiper-wrapper">
+              <li class="swiper-slide visual01"></li>
+              <li class="swiper-slide visual02"></li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h2 class="heading02">Pipeline</h2>
+            <div class="txt-box">
+              <h3 class="heading03">3대 플랫폼 기반의 파이프 라인</h3>
+              <p class="desc">
+                이뮤니크는 PRIME-NK, IMMUNOKINE, <br />
+                AUTO-Treg를 중심으로 항암 치료 이후 회복, <br />
+                정밀 면역 조절, 면역 관용 회복을 아우르는 <br />
+                치료 파이프라인을 구축하고 있습니다. <br />
+              </p>
+              <a href="" class="btn btn-more">자세히 보기</a>
+              <div class="navigation">
+                <button class="btn-prev"><span class="material-symbols-outlined"> chevron_left </span></button>
+                <button class="btn-next"><span class="material-symbols-outlined"> chevron_right </span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
     <footer></footer>
-    <script src="../js/main.js"></script>
+    <script>
+      // gnb에 마우스 올리면 header.active, 내리면 제거
+      const gnb = document.querySelector(".gnb");
+      const depth01 = document.querySelectorAll(".depth01");
+
+      depth01.forEach((menu) => {
+        menu.addEventListener("mouseenter", () => {
+          header.classList.add("active");
+        });
+      });
+      gnb.addEventListener("mouseleave", () => {
+        header.classList.remove("active");
+      });
+
+      // section02 영상: 마우스 올리면 재생, 빼면 멈춤
+      const videos = document.querySelectorAll(".video-box video");
+
+      for (let i = 0; i < videos.length; i++) {
+        videos[i].addEventListener("mouseenter", () => {
+          videos[i].play();
+        });
+        videos[i].addEventListener("mouseleave", () => {
+          videos[i].pause();
+        });
+      }
+
+      // section03 슬라이더 (페이드 전환)
+      const pipeSlider = new Swiper(".section03 .slider", {
+        effect: "fade",
+        fadeEffect: { crossFade: true }, // 이전 슬라이드가 사라지면서 겹치지 않게
+        loop: true, // 마지막 다음에 처음으로
+        navigation: {
+          nextEl: ".section03 .btn-next",
+          prevEl: ".section03 .btn-prev",
+        },
+      });
+    </script>
   </body>
 </html>
